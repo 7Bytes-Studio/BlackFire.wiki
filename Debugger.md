@@ -4,7 +4,7 @@ Debugger 是在UnityEngine编辑器运行时和发布后真机运行时提供给
 
 ### Debugger 设计
 
-Debugger UnityEngine的GUI交互系统、**模块化导航**的GUI渲染模式、**模块渲染**和**调试器事件**的**接口扩展**。
+UnityEngine的GUI交互系统、**模块化导航**的GUI渲染模式、**模块渲染**和**调试器事件**的**接口扩展**。
 
 ### Debugger 使用
 
