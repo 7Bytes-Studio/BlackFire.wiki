@@ -5,9 +5,11 @@ BlackFire Framework 是一个专门为提高中小型企业程序研发团队工
 项目发起人:Mr-Alan
 参与开发人员:
 
-Unity3D Group Members:
-@Mr-Alan
-@linopcs
+* Unity3D Group Members:
 
-Web Group Members:
-@蜗牛
+ * @Mr-Alan
+ * @linopcs
+
+* Web Group Members:
+
+ * @蜗牛
