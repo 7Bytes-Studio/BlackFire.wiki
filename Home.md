@@ -7,9 +7,9 @@ BlackFire Framework 是一个专门为提高中小型企业程序研发团队工
 
 Unity3D Group Members:
 
- * @Mr-Alan
- * @linopcs
+* @Mr-Alan
+* @linopcs
 
 Web Group Members:
 
- * @蜗牛
+* @蜗牛
