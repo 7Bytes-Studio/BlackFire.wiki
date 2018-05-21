@@ -3,6 +3,9 @@
 Debugger 是在UnityEngine编辑器运行时和发布后真机运行时提供给开发团队的高效程序调试器。
 
 ### Debugger 设计
+![Debugger Mini Style](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/mini.png)
+
+![Debugger Full Style](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/full.png)
 
 UnityEngine的GUI交互系统、模块化导航的GUI渲染模式、模块渲染和调试器事件的接口扩展。
 
