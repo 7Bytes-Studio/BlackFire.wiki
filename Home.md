@@ -3,7 +3,9 @@ BlackFire Framework 是专门为提高中小型企业程序研发团队工作效
 
 ### BlackFire Framework 开发
 
-项目发起人:Mr-Alan
+项目发起人:
+
+* @Mr-Alan
 
 参与开发人员:
 
