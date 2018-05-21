@@ -4,7 +4,7 @@ Debugger 是在编辑器运行时和发布后真机运行时提供给开发团�
 
 ### Debugger 设计
 
-Debugger 采用UnityEngine的GUI交互系统编写，提供**模块化导航**的GUI渲染模式，提供**模块渲染**和**调试器事件**的**接口扩展**。
+Debugger UnityEngine的GUI交互系统、**模块化导航**的GUI渲染模式、**模块渲染**和**调试器事件**的**接口扩展**。
 
 ### Debugger 使用
 
@@ -15,6 +15,7 @@ Debugger 采用UnityEngine的GUI交互系统编写，提供**模块化导航**�
 用例:
 
 ```csharp 
+//这是一个名为Setting的Debugger Module GUI 渲染模块的实现类。
 public sealed class DebuggerSettingGUI : IDebuggerModuleGUI
  {
         //这个是Debugger左侧导航栏的排序优先级(比如0的优先级高于1)。
