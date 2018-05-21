@@ -1,6 +1,6 @@
 ### Debugger 简介
 
-Debugger 是在编辑器运行时和发布后真机运行时提供给开发团队的高效程序调试器。
+Debugger 是在UnityEngine编辑器运行时和发布后真机运行时提供给开发团队的高效程序调试器。
 
 ### Debugger 设计
 
