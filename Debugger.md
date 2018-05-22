@@ -69,24 +69,37 @@ public sealed class DebuggerSettingGUI : IDebuggerModuleGUI
 用例:
 
 ```csharp
-    
-    //Debugger 由Full模式收起到Mini模式的事件接口的实现。
-    public sealed class DebuggerPackUp : IDebuggerPackUp
+
+    //Debugger 显示模式切换的事件接口的实现。
+    public sealed class DebuggerStyleChangedCallback : IDebuggerStyleChangeCallback
     {
         //事件接口排序的优先级(比如0的优先级高于1)。项目开发中只会调用优先级最高的实现类。
         public int Priority
         {
             get
             {
-                return 0;
+                return 66666;
             }
         }
 
-        //Full模式收起到Mini模式的事件回调方法。
-        public bool PackUp(DebuggerManager debuggerManager)
+        //切换到Hidden模式的事件回调方法。
+        public bool HiddenStylePredicate(DebuggerManager debuggerManager)
         {
-            return Input.GetKeyDown(KeyCode.Escape);
+            return Input.GetKeyDown(KeyCode.F1);
         }
+
+        //切换到Mini模式的事件回调方法。
+        public bool MiniStylePredicate(DebuggerManager debuggerManager)
+        {
+            return Input.GetKeyDown(KeyCode.F2);
+        }
+
+        //切换到Full模式的事件回调方法。
+        public bool FullStylePredicate(DebuggerManager debuggerManager)
+        {
+            return Input.GetKeyDown(KeyCode.F3);
+        }
+
     }
 ```
 
