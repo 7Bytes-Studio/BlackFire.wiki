@@ -10,6 +10,8 @@ Event的设计采用的是事件主题的形式，其中涉及事件主题的创
 
 > 这里值得注意的是，不论讨论任何主题，总是不能缺少“谁说的”和“说了什么内容”，毕竟处理什么事情的时候知道是谁做的真的很关键。
 
+> 在此设计中，事件主题的创建者也可以充当发布者，在处理具体的情景这很常见。
+
 Event 规范
 
 Event 的事件委托采用 EventHandler，事件主题创建者、发布者、监听者都必须标明 Sender (ps:谁触发的事件) 和 EventArgs (ps:触发事件时传递的信息)。
@@ -65,6 +67,7 @@ Event 使用
         {
             if (GUILayout.Button("这里假装在你的单机游戏里面操作玩家角色砍了一刀Boss"))
             {
+                //内部自动创建主题，这里就如上文提及的，创建者也可以是发布者，这对于懒人模式来说很常见。^_^
                 BlackFireFramework.Event.Fire(EventTopic.BossDropOfBlood, this, new BossDropOfBloodEventArgs(100));
             }
         }
