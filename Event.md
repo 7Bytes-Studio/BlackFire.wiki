@@ -22,7 +22,7 @@ Event 使用
 
 1. EventServer：这个是内部启动的MiniHttpServer，他将充当小型服务器并用于处理简单的HTTP协议，这样开发人员就可以自定义交互协议与框架程序进行通讯了(ps:未来将使用 websocket)。
 
-2. 事件主题面板:这个面板提供最基本的参数类型，开发者可以在程序发布后在面板触发一个调试事件(目前仅仅支持EventArgs.Empty和符合DebuggerEventArgs的类型)。
+2. 事件主题面板:这个面板提供最基本的参数类型，开发者可以在程序发布后在面板触发一个调试事件(目前仅仅支持EventArgs.Empty和DebuggerEventArgs的类型)。
 
 3. 日志面板:记录事件主题的触发，并且会有触发平台的检测与提示。
 
