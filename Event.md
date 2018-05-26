@@ -82,27 +82,29 @@ Event 使用
 
         private void OnDestroy()
         {
+            //取消监听
             BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
         }
     }
 
 
-public sealed class EventDemo_DBHandler : MonoBehaviour 
+        public sealed class EventDemo_DBHandler : MonoBehaviour 
 	{
-        private void Start()
-        {
+            private void Start()
+            {
             BlackFireFramework.Event.On(EventTopic.BossDropOfBlood, this,(sender,args)=> {
 
                 var cargs = args as BossDropOfBloodEventArgs;
                 Log.Info(string.Format("数据库写入Boss减血{0}记录。  Sender : {1}   Args : {2}", cargs.Blood ,sender, cargs.ToString()));
 
             });
-        }
+             }
 
-        private void OnDestroy()
-        {
-            BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
-        }
+             private void OnDestroy()
+             {
+                //取消监听
+                BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
+             }
     }
 
 
