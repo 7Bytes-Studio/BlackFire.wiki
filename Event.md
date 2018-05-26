@@ -1,6 +1,6 @@
 Event 简介
 
-Event是BlackFire Framework内部提供的功能模块，其目的是提供一个有效的中介代理，对任意层级或者同级流程进行有效解耦。
+Event是BlackFire Framework内部提供的功能模块，其目的是提供一个有效的信息中介代理，对任意层级或者同级流程的逻辑业务进行有效解耦。
 
 Event 设计
 
