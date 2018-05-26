@@ -4,4 +4,5 @@ Event是BlackFire Framework内部提供的功能模块，其目的是提供一�
 
 Event 设计
 
-Event的设计采用的是事件主题的形式，其中设计事件主题的发起人，参与事件主题的发言人还有参与该事件主题的听众们。
+Event的设计采用的是事件主题的形式，其中涉及事件主题的创建者，参与事件主题的发言人还有参与该事件主题的听众们。
+![Event](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/Event.png)
