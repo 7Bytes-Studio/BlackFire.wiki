@@ -33,7 +33,7 @@ Event 使用
 
 >`public static void Fire(string topicName, object sender, EventArgs eventArgs, bool fireNow = true);`中的fireNow为true是指立马触发事件，如果为false那么将会把触发的指令排入主线程的轮询队列同步后才执行，这样设计就很容易去处理异步业务与主线程业务了(ps:目前Unity3D跨线程调用组件是不允许的)。
 
-一个用于记录事件主题的全局类。并且该类推荐使用partial可以拆分来写。
+一个用于记录事件主题的全局类。并且该类推荐使用partial拆分来写，这样团队开发中就不会平凡修改同一个cs而导致仓库冲突了。
 ```csharp
     public sealed partial class EventTopic
     {
@@ -59,7 +59,7 @@ Event 使用
     }
 ```
 
-接下来我们来模拟一下在具体的业务中抛出事件。这就是前面提及的 “发言人”
+接下来我们来模拟一下在具体的业务中抛出事件。这就是前面提及的 “发言人”。
 ```csharp
     public sealed class EventDemo : MonoBehaviour
     {
