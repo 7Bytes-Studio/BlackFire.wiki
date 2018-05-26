@@ -8,9 +8,103 @@ Event的设计采用的是事件主题的形式，其中涉及事件主题的创
 
 ![Event](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/Event.png)
 
-> 这里值得注意的是，不论讨论任何主题，总是不能缺少“谁说的”和“说了什么内容”，这是一个源自于生活的设计。
+> 这里值得注意的是，不论讨论任何主题，总是不能缺少“谁说的”和“说了什么内容”，毕竟处理什么事情的时候知道是谁做的真的很关键。
 
 Event 规范
 
 Event 的事件委托采用 EventHandler，事件主题创建者、发布者、监听者都必须标明 Sender (ps:谁触发的事件) 和 EventArgs (ps:触发事件时传递的信息)。
+
+Event 使用
+
+* GUI 模块扩展
+
+1. EventServer：这个是内部启动的MiniHttpServer，他将充当小型服务器并用于处理简单的HTTP协议，这样开发人员就可以自定义交互协议与框架程序进行通讯了。
+
+2. 事件主题面板:这个面板提供最基本的参数类型，开发者可以在程序发布后在面板触发一个调试事件(目前仅仅支持EventArgs.Empty和符合DebuggerEventArgs的类型)。
+
+3. 日志面板:记录事件主题的触发，并且会有触发平台的检测与提示。
+
+![EventGUI](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/EventGUI.png)
+
+
+* 用例
+
+```csharp
+
+//一个用于记录事件主题的全局类。并且该类推荐使用partial可以拆分来写。
+
+    public sealed partial class EventTopic
+    {
+        public const string BossDropOfBlood = "主题:Boss掉血";
+    }
+
+//一个与事件主题对应的事件参数，即是你需要传递的消息内容。
+
+    public sealed class BossDropOfBloodEventArgs : System.EventArgs
+    {
+        public BossDropOfBloodEventArgs(int blood)
+        {
+            Blood = blood;
+        }
+
+        public int Blood { get; private set; }
+
+        public override string ToString()
+        {
+            return string.Format("Blood:{0}",Blood);
+        }
+    }
+
+//接下来我们来模拟一下在具体的业务中抛出事件。这就是前面提及的 “发言人”
+    public sealed class EventDemo : MonoBehaviour
+    {
+        private void OnGUI()
+        {
+            if (GUILayout.Button("这里假装在你的单机游戏里面操作玩家角色砍了一刀Boss"))
+            {
+                BlackFireFramework.Event.Fire(EventTopic.BossDropOfBlood, this, new BossDropOfBloodEventArgs(100));
+            }
+        }
+    }
+
+//我们来模拟两个“监听者”，一个是处理UI业务的监听者，一个是处理DB业务的监听者。
+
+	public sealed class EventDemo_UIHandler : MonoBehaviour 
+	{
+        private void Start()
+        {
+            BlackFireFramework.Event.On(EventTopic.BossDropOfBlood, this, (sender, args) => {
+
+                var cargs = args as BossDropOfBloodEventArgs;
+                Log.Info(string.Format("UI界面减血{0}。  Sender : {1}   Args : {2}", cargs.Blood, sender,  cargs.ToString()));
+            });
+        }
+
+        private void OnDestroy()
+        {
+            BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
+        }
+    }
+
+
+public sealed class EventDemo_DBHandler : MonoBehaviour 
+	{
+        private void Start()
+        {
+            BlackFireFramework.Event.On(EventTopic.BossDropOfBlood, this,(sender,args)=> {
+
+                var cargs = args as BossDropOfBloodEventArgs;
+                Log.Info(string.Format("数据库写入Boss减血{0}记录。  Sender : {1}   Args : {2}", cargs.Blood ,sender, cargs.ToString()));
+
+            });
+        }
+
+        private void OnDestroy()
+        {
+            BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
+        }
+    }
+
+
+```
 
