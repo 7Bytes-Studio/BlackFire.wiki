@@ -10,7 +10,7 @@ Event的设计采用的是事件主题的形式，其中涉及事件主题的创
 
 > 这里值得注意的是，不论讨论任何主题，总是不能缺少“谁说的”和“说了什么内容”，毕竟处理什么事情的时候知道是谁做的真的很关键。
 
-> 在此设计中，事件主题的创建者也可以充当发布者，在处理具体的情景这很常见。
+> 在此设计中，事件主题的创建者也可以充当发布者或者听众，在处理具体的情景这很常见。
 
 Event 规范
 
@@ -67,7 +67,7 @@ Event 使用
         {
             if (GUILayout.Button("这里假装在你的单机游戏里面操作玩家角色砍了一刀Boss"))
             {
-                //内部自动创建主题，这里就如上文提及的，创建者也可以是发布者，这对于懒人模式来说很常见。^_^
+                //如果没有创建主题内部自动创建主题，这里就如上文提及的，创建者也可以是发布者或者监听者，这对于懒人模式来说很常见。^_^
                 BlackFireFramework.Event.Fire(EventTopic.BossDropOfBlood, this, new BossDropOfBloodEventArgs(100));
             }
         }
@@ -80,6 +80,7 @@ Event 使用
 	{
         private void Start()
         {
+            //如果没有创建主题内部自动创建主题，这里就如上文提及的，创建者也可以是发布者或者监听者，这对于懒人模式来说很常见。^_^
             BlackFireFramework.Event.On(EventTopic.BossDropOfBlood, this, (sender, args) => {
 
                 var cargs = args as BossDropOfBloodEventArgs;
@@ -98,6 +99,7 @@ Event 使用
 ```csharp
         public sealed class EventDemo_DBHandler : MonoBehaviour 
 	{
+            //如果没有创建主题内部自动创建主题，这里就如上文提及的，创建者也可以是发布者或者监听者，这对于懒人模式来说很常见。^_^
             private void Start()
             {
             BlackFireFramework.Event.On(EventTopic.BossDropOfBlood, this,(sender,args)=> {
