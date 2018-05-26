@@ -33,18 +33,16 @@ Event 使用
 
 >`public static void Fire(string topicName, object sender, EventArgs eventArgs, bool fireNow = true);`中的fireNow为true是指立马触发事件，如果为false那么将会把触发的指令排入主线程的轮询队列同步后才执行，这样设计就很容易去处理异步业务与主线程业务了(ps:目前Unity3D跨线程调用组件是不允许的)。
 
-
+一个用于记录事件主题的全局类。并且该类推荐使用partial可以拆分来写。
 ```csharp
-
-//一个用于记录事件主题的全局类。并且该类推荐使用partial可以拆分来写。
-
     public sealed partial class EventTopic
     {
         public const string BossDropOfBlood = "主题:Boss掉血";
     }
+```
 
-//一个与事件主题对应的事件参数，即是你需要传递的消息内容。
-
+一个与事件主题对应的事件参数，即是你需要传递的消息内容。
+```csharp
     public sealed class BossDropOfBloodEventArgs : System.EventArgs
     {
         public BossDropOfBloodEventArgs(int blood)
@@ -59,8 +57,10 @@ Event 使用
             return string.Format("Blood:{0}",Blood);
         }
     }
+```
 
-//接下来我们来模拟一下在具体的业务中抛出事件。这就是前面提及的 “发言人”
+接下来我们来模拟一下在具体的业务中抛出事件。这就是前面提及的 “发言人”
+```csharp
     public sealed class EventDemo : MonoBehaviour
     {
         private void OnGUI()
@@ -72,9 +72,10 @@ Event 使用
             }
         }
     }
+```
 
-//我们来模拟两个“监听者”，一个是处理UI业务的监听者，一个是处理DB业务的监听者。
-
+我们来模拟两个“监听者”，一个是处理UI业务的监听者，一个是处理DB业务的监听者。
+```csharp
 	public sealed class EventDemo_UIHandler : MonoBehaviour 
 	{
         private void Start()
@@ -92,8 +93,9 @@ Event 使用
             BlackFireFramework.Event.Off(EventTopic.BossDropOfBlood, this);
         }
     }
+```
 
-
+```csharp
         public sealed class EventDemo_DBHandler : MonoBehaviour 
 	{
             private void Start()
