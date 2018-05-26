@@ -29,6 +29,9 @@ Event 使用
 
 * 用例
 
+>`public static void Fire(string topicName, object sender, EventArgs eventArgs, bool fireNow = true);`中的fireNow为true是指立马触发事件，如果为false那么将会把触发的指令排入主线程的轮询队列同步后才执行，这样设计就很容易去处理异步业务与主线程业务了(ps:目前Unity3D跨线程调用组件是不允许的)。
+
+
 ```csharp
 
 //一个用于记录事件主题的全局类。并且该类推荐使用partial可以拆分来写。
