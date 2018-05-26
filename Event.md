@@ -20,7 +20,7 @@ Event 使用
 
 * GUI 模块扩展
 
-1. EventServer：这个是内部启动的MiniHttpServer，他将充当小型服务器并用于处理简单的HTTP协议，这样开发人员就可以自定义交互协议与框架程序进行通讯了。
+1. EventServer：这个是内部启动的MiniHttpServer，他将充当小型服务器并用于处理简单的HTTP协议，这样开发人员就可以自定义交互协议与框架程序进行通讯了(ps:未来将使用 websocket)。
 
 2. 事件主题面板:这个面板提供最基本的参数类型，开发者可以在程序发布后在面板触发一个调试事件(目前仅仅支持EventArgs.Empty和符合DebuggerEventArgs的类型)。
 
