@@ -28,6 +28,7 @@ Event 使用
 
 ![EventGUI](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/EventGUI.png)
 
+>Args:Type支持 int 、 float 、 double 、decimal、char、string 类型，用例:GUI上输入 string : Hello world!  
 
 * 用例
 
