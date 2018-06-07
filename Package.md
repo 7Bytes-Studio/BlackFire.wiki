@@ -36,7 +36,7 @@ Package是BlackFire Framework Unity层提供的一个团队开发人员各自的
 5.双击build.exe进行API.json构建。
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/BuildAPI.png)
 
-6.将构建完毕的API.json和你的所有模块文件夹上传至服务器，这里以上传到 http://www.0x69h.com/packages/ 为例。
+6.将构建完毕的API.json和你的所有模块文件夹上传至服务器，这里以上传到`http://www.0x69h.com/packages/`为例。
 
 7.在Editor中的BlackFire菜单栏中点击Config进行设置，然后点击Save进行配置文件的保存。
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/WindowConfig.png)
