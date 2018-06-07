@@ -1,8 +1,8 @@
-Event 简介
+### Event 简介
 
 Event是BlackFire Framework内部提供的功能模块，其目的是提供一个有效的信息中介代理，对任意层级或者同级流程的逻辑业务进行有效解耦。
 
-Event 设计
+### Event 设计
 
 Event的设计采用的是事件主题的形式，其中涉及事件主题的创建者，参与事件主题的发言人还有参与该事件主题的听众们。
 
@@ -16,7 +16,7 @@ Event 规范
 
 Event 的事件委托采用 EventHandler，事件主题创建者、发布者、监听者都必须标明 Sender (ps:谁触发的事件) 和 EventArgs (ps:触发事件时传递的信息)。
 
-Event 使用
+### Event 使用
 
 * GUI 模块扩展
 
