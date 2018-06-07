@@ -17,7 +17,7 @@ ObjectPool 使用
     /// Unity可回收对象的实现类。
     /// </summary>
     /// <typeparam name="T">对象类型。</typeparam>
-	public abstract class UnityObject<T> : ObjectPool.ObjectBase where T : Object
+    public abstract class UnityObject<T> : ObjectPool.ObjectBase where T : Object
     {
         /// <summary>
         /// 构造方法。
