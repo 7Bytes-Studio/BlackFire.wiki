@@ -24,13 +24,15 @@ Log是BlackFire Framework 提供的日志管理功能模块，规范了团队开
 
 ### Log 使用
 
-* Log GUI
+* GUI 模块扩展
 
 >可在GUI面板上设置持久化日志文件的保存路径，和设置GUI面板最大输出日志数(ps:为了解决每帧打印时渲染日志条数太多而帧数过低才限制的)。
 
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/LogGUI.png)
 
 >以下是团队开发的规范建议。
+
+* 用例
 
 1.项目中添加宏
 #LOG_ALAN
