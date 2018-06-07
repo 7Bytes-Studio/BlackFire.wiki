@@ -44,3 +44,4 @@ Package是BlackFire Framework Unity层提供的一个团队开发人员各自的
 8.在Editor中的BlackFire菜单栏中点击Package进行模块包管理。
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/WindowPackage.png)
 
+9.点击Get按钮进行下载。Done!
