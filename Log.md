@@ -35,7 +35,9 @@ Log是BlackFire Framework 提供的日志管理功能模块，规范了团队开
 * 用例
 
 1.项目中添加宏
-#LOG_ALAN
+```csharp
+#LOG_ALAN //在多人协作的时候可屏蔽掉其他团队开发人员的日志信息。
+```
 
 2.代码使用
 
