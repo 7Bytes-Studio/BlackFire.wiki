@@ -33,7 +33,7 @@ Package是BlackFire Framework Unity层提供的一个团队开发人员各自的
 4.将SimpleToggle文件夹放到与build.exe同一层级进行构建API.json。
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/PackgesDir.png)
 
-5.双击build.exe进行API.json构建。
+5.双击build.bat进行API.json构建。
 ![](https://github.com/BlackFire-Studio/BlackFireFramework/blob/wiki/Images/BuildAPI.png)
 
 6.将构建完毕的API.json和你的所有模块文件夹上传至服务器，这里以上传到`http://www.0x69h.com/packages/`为例。
